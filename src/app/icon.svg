@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="n2p-bg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172033" />
+      <stop offset="100%" stop-color="#0B1120" />
+    </linearGradient>
+    <linearGradient id="n2p-note" x1="5" y1="5" x2="17" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DCEAFF" />
+    </linearGradient>
+    <linearGradient id="n2p-pdf" x1="16" y1="7" x2="27" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F43F5E" />
+      <stop offset="55%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#DC2626" />
+    </linearGradient>
+    <linearGradient id="n2p-arrow" x1="9" y1="26" x2="21" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="30" height="30" rx="7.5" fill="url(#n2p-bg)" stroke="#26334D" stroke-width="1" />
+
+  <!-- Right red PDF sheet -->
+  <g transform="rotate(7 21.5 15.5)">
+    <path
+      d="M17.4 7.4H23.1L26.8 11.1V21.7A1.8 1.8 0 0 1 25 23.5H17.4A1.8 1.8 0 0 1 15.6 21.7V9.2A1.8 1.8 0 0 1 17.4 7.4Z"
+      fill="url(#n2p-pdf)"
+    />
+    <path d="M23.1 7.4V10.1A1 1 0 0 0 24.1 11.1H26.8Z" fill="#F8FAFC" fill-opacity="0.92" />
+    <rect x="17.8" y="14.5" width="6.8" height="2" rx="1" fill="#FFFFFF" fill-opacity="0.95" />
+    <rect x="17.8" y="18" width="4.4" height="1.8" rx="0.9" fill="#FFFFFF" fill-opacity="0.72" />
+  </g>
+
+  <!-- Left white note sheet -->
+  <g transform="rotate(-8 10.8 14.2)">
+    <rect x="4.8" y="6.2" width="12" height="16.2" rx="2.1" fill="url(#n2p-note)" />
+    <rect x="7" y="9.6" width="7.6" height="1.9" rx="0.95" fill="#5B82C0" />
+    <rect x="7" y="13.2" width="7.6" height="1.9" rx="0.95" fill="#5B82C0" />
+    <rect x="7" y="16.8" width="4.8" height="1.9" rx="0.95" fill="#7CA0D8" />
+  </g>
+
+  <!-- Curved blue conversion arrow with dark cutout -->
+  <path
+    d="M9.4 26.2C10.9 22.6 13.7 20.6 16.8 20.5L16.4 18.6L21.3 21.6L16.9 25.1L17.2 23.2C14.5 23.2 12 24.3 9.4 26.2Z"
+    fill="#0D1424"
+    stroke="#0D1424"
+    stroke-width="2.2"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M9.4 26.2C10.9 22.6 13.7 20.6 16.8 20.5L16.4 18.6L21.3 21.6L16.9 25.1L17.2 23.2C14.5 23.2 12 24.3 9.4 26.2Z"
+    fill="url(#n2p-arrow)"
+  />
+</svg>

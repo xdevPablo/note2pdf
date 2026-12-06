@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1240" width="900" height="1240" role="img" aria-label="Página manuscrita de exemplo 1: Arquitetura — Filas e Resiliência">
+  <defs>
+    <linearGradient id="paper1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCF9F2" />
+      <stop offset="100%" stop-color="#F4EFE4" />
+    </linearGradient>
+    <filter id="smudge1" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.4" />
+    </filter>
+    <pattern id="lines1" width="900" height="36" patternUnits="userSpaceOnUse" y="130">
+      <line x1="0" y1="35" x2="900" y2="35" stroke="#D5E0EC" stroke-width="1.2" />
+    </pattern>
+  </defs>
+
+  <!-- Papel de caderno -->
+  <rect width="900" height="1240" rx="14" fill="url(#paper1)" />
+  <rect x="0" y="130" width="900" height="1060" fill="url(#lines1)" />
+  <rect x="1" y="1" width="898" height="1238" rx="13" fill="none" stroke="#DDD4C3" stroke-width="2" />
+
+  <!-- Furos de fichário -->
+  <g fill="#E6E1D6" stroke="#C9C0AF" stroke-width="1.5">
+    <circle cx="42" cy="210" r="14" />
+    <circle cx="42" cy="620" r="14" />
+    <circle cx="42" cy="1030" r="14" />
+  </g>
+
+  <!-- Margem esquerda vermelha suave -->
+  <line x1="108" y1="0" x2="108" y2="1240" stroke="#E4A9A9" stroke-width="2" opacity="0.85" />
+  <line x1="114" y1="0" x2="114" y2="1240" stroke="#E4A9A9" stroke-width="1" opacity="0.45" />
+
+  <!-- Cabeçalho manuscrito -->
+  <g font-family="'Segoe Print', 'Bradley Hand', 'Chalkboard SE', Georgia, serif" fill="#1C293B">
+    <text x="138" y="88" font-size="34" font-weight="700" transform="rotate(-0.5 138 88)">Arquitetura — Filas &amp; Resiliência</text>
+    <path d="M136 102 Q 410 96 675 103" fill="none" stroke="#1F5FA8" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M142 110 Q 390 107 625 111" fill="none" stroke="#1F5FA8" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+    <text x="748" y="82" font-size="20" fill="#506278" transform="rotate(1 748 82)">12/04 · Pág. 1</text>
+
+    <!-- Seção 1 -->
+    <text x="138" y="192" font-size="25" font-weight="700" fill="#173861" transform="rotate(-0.3 138 192)">1. Por que desacoplar?</text>
+
+    <g font-size="22" fill="#203044">
+      <text x="150" y="232">- Picos de tráfego não derrubam o checkout</text>
+      <text x="150" y="268">- Workers escalam de forma independente</text>
+      <text x="150" y="304">- Retry com</text>
+      <!-- Trecho propositalmente borrado ("backoff") -->
+      <g>
+        <ellipse cx="344" cy="297" rx="54" ry="13" fill="#25364C" opacity="0.22" filter="url(#smudge1)" />
+        <text x="298" y="304" fill="#203044" opacity="0.52" filter="url(#smudge1)">backoff</text>
+        <path d="M294 300 Q 318 291 345 301 T 396 297" fill="none" stroke="#25364C" stroke-width="2.4" opacity="0.55" />
+      </g>
+      <text x="406" y="304">exponencial evita efeito manada</text>
+      <text x="150" y="340">- Isola falhas de APIs lentas (pagamento / OCR)</text>
+    </g>
+
+    <!-- Diagrama desenhado à mão -->
+    <g transform="translate(142 384)">
+      <rect x="0" y="12" width="128" height="62" rx="10" fill="#F8FBFF" stroke="#1F5FA8" stroke-width="2.2" transform="rotate(-0.6)" />
+      <text x="64" y="50" text-anchor="middle" font-size="21" font-weight="700" fill="#173861">API</text>
+
+      <path d="M134 43 Q 165 39 194 43" fill="none" stroke="#203044" stroke-width="2.3" stroke-linecap="round" />
+      <path d="M185 35 L196 43 L185 51" fill="none" stroke="#203044" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+
+      <rect x="204" y="10" width="194" height="66" rx="10" fill="#FFFDF5" stroke="#A65E1E" stroke-width="2.2" transform="rotate(0.4 300 42)" />
+      <text x="301" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#7D4312">Fila</text>
+      <text x="301" y="62" text-anchor="middle" font-size="16" fill="#7D4312">(SQS / Redis)</text>
+
+      <path d="M404 43 Q 435 46 466 43" fill="none" stroke="#203044" stroke-width="2.3" stroke-linecap="round" />
+      <path d="M457 35 L468 43 L457 51" fill="none" stroke="#203044" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+
+      <rect x="476" y="12" width="164" height="62" rx="10" fill="#F7FCF8" stroke="#266B45" stroke-width="2.2" transform="rotate(-0.4 558 42)" />
+      <text x="558" y="50" text-anchor="middle" font-size="21" font-weight="700" fill="#1D5536">Worker</text>
+
+      <!-- Seta para DLQ -->
+      <path d="M558 78 Q 559 102 558 122" fill="none" stroke="#A63A3A" stroke-width="2.2" stroke-dasharray="6 4" />
+      <path d="M550 113 L558 124 L566 113" fill="none" stroke="#A63A3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="492" y="128" width="132" height="46" rx="8" fill="#FFF7F7" stroke="#A63A3A" stroke-width="2" />
+      <text x="558" y="158" text-anchor="middle" font-size="18" font-weight="700" fill="#8C2626">DLQ (3x)</text>
+
+      <text x="14" y="148" font-size="17" fill="#506278">* erro após 3 tentativas vai para DLQ</text>
+    </g>
+
+    <!-- Seção 2 -->
+    <text x="138" y="624" font-size="25" font-weight="700" fill="#173861" transform="rotate(-0.2 138 624)">2. Garantias de entrega</text>
+
+    <g font-size="22" fill="#203044">
+      <text x="150" y="664">- At-least-once exige</text>
+      <!-- Segundo trecho borrado ("idempotência") -->
+      <g>
+        <ellipse cx="458" cy="656" rx="84" ry="13" fill="#25364C" opacity="0.24" filter="url(#smudge1)" />
+        <text x="382" y="664" fill="#203044" opacity="0.48" filter="url(#smudge1)">idempotência</text>
+        <path d="M380 658 Q 422 650 462 661 T 538 656" fill="none" stroke="#25364C" stroke-width="2.4" opacity="0.55" />
+      </g>
+      <text x="548" y="664">no consumidor</text>
+
+      <!-- Nota lateral com seta -->
+      <text x="178" y="700" font-size="18" fill="#1F5FA8">↳ usar chave única (requestId) na tabela de eventos!</text>
+
+      <text x="150" y="772">- Timeout de visibilidade &gt; tempo máx. do job</text>
+      <text x="150" y="808">- Limitar concorrência por tenant para justiça</text>
+      <text x="150" y="844">- Registrar correlationId em todos os logs</text>
+    </g>
+
+    <!-- Quadro de regra prática -->
+    <g transform="translate(140 910)">
+      <path d="M6 8 L692 4 L696 154 L4 158 Z" fill="#FFFDF6" stroke="#1F5FA8" stroke-width="2.2" />
+      <text x="26" y="44" font-size="21" font-weight="700" fill="#173861">Regra prática de operação:</text>
+      <text x="26" y="84" font-size="20" fill="#203044">Monitorar sempre a idade da mensagem mais antiga</text>
+      <text x="26" y="120" font-size="20" fill="#203044">na fila + taxa de crescimento da DLQ.</text>
+    </g>
+
+    <!-- Rodapé manuscrito -->
+    <text x="142" y="1148" font-size="18" fill="#5D6F85">Ver tabela de SLO e checklist da sprint na pág. seguinte →</text>
+  </g>
+</svg>
