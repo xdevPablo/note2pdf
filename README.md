@@ -1,40 +1,26 @@
 <div align="center">
   <a href="https://note2pdf-liard.vercel.app">
-    <img src="src/app/icon.svg" alt="Note2PDF logo" width="60" height="60" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.svg" />
+      <img alt="Note2PDF — Do caderno manuscrito ao Markdown estruturado e PDF A4" src="docs/assets/hero-dark.svg" width="100%" />
+    </picture>
   </a>
 
-  <h1>Note2PDF</h1>
+  <br /><br />
 
   <p>
-    Transforme fotos de anotações manuscritas em <strong>Markdown estruturado (GFM)</strong> e <strong>PDF formatado em A4</strong>, com revisão lado a lado e refinamento contextual opcional com IA.
+    <a href="https://note2pdf-liard.vercel.app"><img src="docs/assets/cta-demo.svg" alt="Testar Demo ao Vivo" height="46" /></a>
+    &nbsp;&nbsp;
+    <a href="https://note2pdf-liard.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/cta-example-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="docs/assets/cta-example-light.svg" /><img src="docs/assets/cta-example-dark.svg" alt="Explorar Exemplo (Zero Cota)" height="46" /></picture></a>
   </p>
 
   <p>
-    <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js_16-0f172a?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" /></a>
-    <a href="https://react.dev/"><img src="https://img.shields.io/badge/React_19-0f172a?style=flat-square&logo=react&logoColor=61dafb" alt="React 19" /></a>
-    <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-0f172a?style=flat-square&logo=typescript&logoColor=3178c6" alt="TypeScript" /></a>
-    <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS_4-0f172a?style=flat-square&logo=tailwindcss&logoColor=38bdf8" alt="Tailwind CSS 4" /></a>
-    <a href="https://vitest.dev/"><img src="https://img.shields.io/badge/Vitest-0f172a?style=flat-square&logo=vitest&logoColor=6e9f18" alt="Vitest" /></a>
-    <a href="./LICENSE"><img src="https://img.shields.io/badge/MIT-0f172a?style=flat-square&logo=opensourceinitiative&logoColor=22c55e" alt="Licença MIT" /></a>
-  </p>
-
-  <p>
-    <a href="https://note2pdf-liard.vercel.app">
-      <img src="https://img.shields.io/badge/Testar_Demo_ao_Vivo_%E2%86%92-2563eb?style=for-the-badge" alt="Testar Demo ao Vivo" />
-    </a>
-  </p>
-
-  <p>
-    <a href="#tour-visual-do-caderno-ao-pdf-a4">Tour Visual</a> ·
+    <a href="#funcionalidades">Funcionalidades</a> ·
+    <a href="#tour-visual">Tour Visual</a> ·
     <a href="#demo-pública-vs-uso-local">Demo vs. Local</a> ·
-    <a href="#arquitetura-e-segurança">Arquitetura e Segurança</a> ·
+    <a href="#arquitetura-e-segurança">Arquitetura</a> ·
     <a href="#como-rodar-localmente">Rodar Localmente</a>
-  </p>
-
-  <p>
-    <sub>
-      Na tela inicial da demo, clique em <strong>"Testar com exemplo"</strong> para abrir imediatamente um caderno pronto de 2 páginas (Original, Revisada e exportação <code>.md</code> / PDF A4) sem enviar fotos nem gastar cota.
-    </sub>
   </p>
 </div>
 
@@ -48,25 +34,68 @@
   </a>
 </p>
 
+<p align="center">
+  <sub>
+    Na tela inicial da demo, clique em <strong>"Testar com exemplo"</strong> para abrir imediatamente um caderno pronto de 2 páginas (Original, Revisada e exportação <code>.md</code> / PDF A4) sem enviar fotos nem gastar cota.
+  </sub>
+</p>
+
 ---
 
-## Tour visual (do caderno ao PDF A4)
+## Funcionalidades
 
-### 1. Revisão lado a lado — transcrição literal (`Original`)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Upload em lote com compressão local</strong><br />
+      Aceita <code>JPG</code>, <code>PNG</code> e <code>WebP</code> com redimensionamento automático no navegador (≤ <code>1600 px</code>) e reordenação por drag-and-drop ou setas.
+    </td>
+    <td width="50%" valign="top">
+      <strong>Transcrição literal em Markdown (GFM)</strong><br />
+      Suporte a <code>PT-BR</code> e <code>EN</code> preservando títulos, listas, checklists e tabelas, marcando trechos incertos como <code>[ilegível]</code> sem inventar conteúdo.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Revisão lado a lado</strong><br />
+      Foto original com zoom (<code>50%</code>–<code>250%</code>), tira de miniaturas, atalhos <code>Alt + ← / →</code>, salto rápido entre <code>[ilegível]</code> e tema claro/escuro.
+    </td>
+    <td width="50%" valign="top">
+      <strong>Revisão contextual opcional com IA</strong><br />
+      Refina página a página ou em lote sequencial cancelável, separando <strong>Original</strong> e <strong>Revisada</strong> com resumo de inferências e restauração de snapshot.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Exportação imediata (<code>.md</code> e PDF A4)</strong><br />
+      Copie o Markdown consolidado, baixe <code>.md</code> ou imprima em PDF A4 branco e preto com quebra de página opcional entre folhas.
+    </td>
+    <td width="50%" valign="top">
+      <strong>Exemplo zero-cota e proteção de sessão</strong><br />
+      Botão <strong>"Testar com exemplo"</strong> (2 páginas offline) e confirmação <code>beforeunload</code> para evitar perda acidental na fila ou revisão.
+    </td>
+  </tr>
+</table>
 
-A foto original permanece à esquerda com controles de zoom (`50%`–`250%`, `Ajustar`) e tira de miniaturas no rodapé (`Alt + ← / →`). À direita, o editor Markdown GFM e a prévia formatada mantêm a transcrição fiel na aba **Original**, destacando trechos incertos como `[ilegível]` sem inventar conteúdo.
+---
+
+## Tour visual
+
+### 1. Transcrição literal lado a lado (`Original`)
+
+Foto com zoom e tira de miniaturas (`Alt + ← / →`) à esquerda; editor Markdown GFM e prévia com marcações `[ilegível]` destacadas à direita.
 
 ![Tela de revisão lado a lado — aba Original com destaque de trechos ilegíveis e tira de miniaturas](docs/assets/review-original.png)
 
-### 2. Revisão contextual opcional — aba `Revisada`
+### 2. Revisão contextual com IA (`Revisada`)
 
-Ao acionar o refinamento contextual, a IA reavalia foto e texto juntos para estimar marcações `[ilegível]` e organizar tabelas, listas e checklists. A versão **Revisada** fica separada da **Original**, acompanhada do resumo de inferências/ajustes e das ações diretas de cópia, download `.md` e impressão em PDF.
+Aba **Revisada** separada da original com resumo de inferências, tabela e checklist estruturados e controles de exportação no rodapé.
 
 ![Tela de revisão — aba Revisada com tabela SLO, checklist e controles de exportação](docs/assets/review-refined.png)
 
 ### 3. Exportação editorial em PDF A4
 
-A impressão (`@media print`) gera um documento A4 sempre em papel branco com tinta preta — independentemente do tema ativo na interface — com suporte opcional a quebra de página entre folhas.
+Impressão via `@media print` sempre em papel branco com tinta preta — independente do tema escuro da interface — com quebra de página opcional.
 
 ![Prévia de impressão em PDF A4 branco e preto](docs/assets/export-pdf-a4.png)
 
@@ -87,39 +116,21 @@ O mesmo código opera em dois modos controlados pela variável `PUBLIC_DEMO_MODE
 
 ---
 
-## Funcionalidades principais
-
-- **Upload em lote com compressão local:** aceita `JPG`, `PNG` e `WebP` com redimensionamento automático no navegador via Canvas (lado maior até `1600 px` e compressão progressiva) e reordenação das páginas por drag-and-drop ou setas.
-- **Transcrição literal em Markdown (GFM):** suporte a `PT-BR` e `EN`, preservando títulos, listas, checklists, citações e tabelas via resposta JSON estruturada do Gemini e marcando trechos incertos como `[ilegível]` sem inventar texto.
-- **Revisão lado a lado:** visualizador da foto com zoom (`50%`–`250%` e `Ajustar`), tira de miniaturas, modos `Dividido` / `Editor` / `Documento`, atalhos de teclado (`Alt + ← / →`), salto rápido entre marcações `[ilegível]` e tema claro/escuro.
-- **Revisão contextual opcional com IA:** executada página a página (`POST /api/refine`) ou em lote sequencial cancelável, mantendo separadas as abas **Original** e **Revisada**, com painel de inferências/ajustes e restauração do snapshot da IA.
-- **Modo exemplo zero-cota:** botão **"Testar com exemplo"** na Home carrega 2 páginas prontas (`public/demo/`) para testar toda a experiência de revisão e exportação sem enviar fotos nem consumir API.
-- **Exportação imediata:** cópia do Markdown consolidado, download em `.md` e impressão/salvamento em **PDF A4** branco e preto com quebra de página opcional entre folhas.
-- **Proteção contra perda acidental:** confirmação nativa do navegador (`beforeunload`) sempre que houver fotos na fila, transcrição em andamento ou páginas abertas em revisão.
-
----
-
 ## Arquitetura e Segurança
 
-```mermaid
-flowchart TD
-  Browser["Navegador (compressão até 1600px + Turnstile single-use)"]
-  Api["Next.js API Routes (pré-checagem + streaming cap + validação de magic bytes)"]
-  Turnstile["Cloudflare Turnstile (siteverify)"]
-  Redis["Upstash Redis REST (hash SHA-256 de IP)"]
-  Gemini["Google Gemini API (JSON estruturado, timeout 45s)"]
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-light.svg" />
+    <img alt="Arquitetura e fluxo de segurança do Note2PDF" src="docs/assets/architecture-dark.svg" width="100%" />
+  </picture>
+</p>
 
-  Browser -->|"POST /api/transcribe · /api/refine"| Api
-  Api -.->|"modo público"| Turnstile
-  Api -.->|"modo público"| Redis
-  Api -->|"chamada server-side"| Gemini
-```
-
-- **Arquitetura stateless:** não há banco de dados de documentos nem storage persistente — imagens, transcrições e edições vivem apenas em memória durante a sessão na aba e trafegam em memória nas rotas de API (`Cache-Control: no-store`).
-- **Guarda `fail-closed` em produção:** quando `PUBLIC_DEMO_MODE=true` em `NODE_ENV=production`, a borda recusa requisições (`503`) se Upstash/KV ou Cloudflare Turnstile real não estiverem configurados (rejeitando inclusive chaves de teste da Cloudflare e mantendo proteção também no fluxo BYOK).
-- **Teto de payload em streaming e validação estrita:** leitura incremental do corpo multipart (`readBoundedMultipartFormData`) interrompe requisições acima do limite mesmo sob `Transfer-Encoding: chunked` sem `Content-Length`, seguida de validação estrita de campos `FormData`, MIME e *magic bytes* (`JPG`/`PNG`/`WebP`) antes de consumir cota.
-- **Mitigação de prompt injection e XSS:** headers HTTP + `Content-Security-Policy` em `next.config.ts`, bloqueio de imagens remotas no Markdown (`<img>` omitidas) e permissão restrita de links (`https:`, `http:` e `mailto:`) em `print-document.tsx`, além de sanitização de nomes de arquivo e delimitadores de prompt.
-- **Chave BYOK efêmera e sem logs:** `GEMINI_API_KEY` fica isolada no servidor; no fallback `429` da demo pública, a chave informada pelo visitante (`x-gemini-api-key`) permanece apenas em memória/`sessionStorage` da aba ativa, nunca é registrada em logs e usa bucket secundário isolado no Redis.
+- **Stateless de ponta a ponta:** nenhum banco de documentos ou storage persistente; fotos e edições existem apenas na aba ativa e trafegam em memória nas rotas de API.
+- **Guarda `fail-closed` em produção:** com `PUBLIC_DEMO_MODE=true` em `NODE_ENV=production`, a borda retorna `503` se Upstash/KV ou Turnstile real não estiverem configurados (rejeitando chaves de teste da Cloudflare).
+- **Validação antes da cota:** pré-checagem síncrona, teto em streaming (`readBoundedMultipartFormData`) e conferência de `FormData`, MIME e *magic bytes* (`JPG`/`PNG`/`WebP`) rodam antes de consumir Turnstile/Redis.
+- **Mitigação de prompt injection e XSS:** headers HTTP + CSP em `next.config.ts`, bloqueio de `<img>` remotas e links restritos a `https:`, `http:` e `mailto:` em `print-document.tsx`.
+- **BYOK efêmero e isolado:** no fallback `429`, a chave informada via `x-gemini-api-key` fica só em memória/`sessionStorage`, nunca é logada e usa bucket diário secundário (`PUBLIC_DEMO_MAX_BYOK_PER_DAY`).
 
 > Para estrutura de pastas e registro de decisões técnicas, consulte [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md).
 

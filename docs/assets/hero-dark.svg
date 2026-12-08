@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" width="960" height="270" fill="none" role="img" aria-label="Note2PDF — Do caderno manuscrito ao Markdown estruturado e PDF A4">
+  <defs>
+    <clipPath id="hero-dark-clip">
+      <rect x="1" y="1" width="958" height="268" rx="20" />
+    </clipPath>
+
+    <linearGradient id="hero-dark-bg" x1="0" y1="0" x2="960" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120" />
+      <stop offset="50%" stop-color="#101829" />
+      <stop offset="100%" stop-color="#0B1120" />
+    </linearGradient>
+
+    <radialGradient id="hero-dark-glow-blue" cx="480" cy="78" r="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.26" />
+      <stop offset="55%" stop-color="#2563EB" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="hero-dark-glow-rose" cx="404" cy="86" r="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="hero-dark-top-sheen" x1="160" y1="0" x2="800" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0" />
+      <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0" />
+    </linearGradient>
+
+    <pattern id="hero-dark-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94A3B8" stroke-opacity="0.07" stroke-width="1" />
+    </pattern>
+
+    <!-- Brand logo gradients from src/app/icon.svg -->
+    <linearGradient id="n2p-bg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172033" />
+      <stop offset="100%" stop-color="#0B1120" />
+    </linearGradient>
+    <linearGradient id="n2p-note" x1="5" y1="5" x2="17" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DCEAFF" />
+    </linearGradient>
+    <linearGradient id="n2p-pdf" x1="16" y1="7" x2="27" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F43F5E" />
+      <stop offset="55%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#DC2626" />
+    </linearGradient>
+    <linearGradient id="n2p-arrow" x1="9" y1="26" x2="21" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Card background & subtle notebook grid -->
+  <g clip-path="url(#hero-dark-clip)">
+    <rect x="1" y="1" width="958" height="268" fill="url(#hero-dark-bg)" />
+    <rect x="1" y="1" width="958" height="268" fill="url(#hero-dark-grid)" />
+    <rect x="1" y="1" width="958" height="268" fill="url(#hero-dark-glow-blue)" />
+    <circle cx="404" cy="86" r="140" fill="url(#hero-dark-glow-rose)" />
+  </g>
+
+  <!-- Outer card border & top specular sheen -->
+  <rect x="1" y="1" width="958" height="268" rx="20" stroke="#243045" stroke-width="1" />
+  <line x1="160" y1="1.5" x2="800" y2="1.5" stroke="url(#hero-dark-top-sheen)" stroke-width="1" />
+
+  <!-- Brand Lockup: 96x96 logo + Note2PDF wordmark -->
+  <g transform="translate(312, 38) scale(3)">
+    <rect x="1" y="1" width="30" height="30" rx="7.5" fill="url(#n2p-bg)" stroke="#2E3F5E" stroke-width="0.9" />
+    <!-- Right red PDF sheet -->
+    <g transform="rotate(7 21.5 15.5)">
+      <path d="M17.4 7.4H23.1L26.8 11.1V21.7A1.8 1.8 0 0 1 25 23.5H17.4A1.8 1.8 0 0 1 15.6 21.7V9.2A1.8 1.8 0 0 1 17.4 7.4Z" fill="url(#n2p-pdf)" />
+      <path d="M23.1 7.4V10.1A1 1 0 0 0 24.1 11.1H26.8Z" fill="#F8FAFC" fill-opacity="0.92" />
+      <rect x="17.8" y="14.5" width="6.8" height="2" rx="1" fill="#FFFFFF" fill-opacity="0.95" />
+      <rect x="17.8" y="18" width="4.4" height="1.8" rx="0.9" fill="#FFFFFF" fill-opacity="0.72" />
+    </g>
+    <!-- Left white note sheet -->
+    <g transform="rotate(-8 10.8 14.2)">
+      <rect x="4.8" y="6.2" width="12" height="16.2" rx="2.1" fill="url(#n2p-note)" />
+      <rect x="7" y="9.6" width="7.6" height="1.9" rx="0.95" fill="#5B82C0" />
+      <rect x="7" y="13.2" width="7.6" height="1.9" rx="0.95" fill="#5B82C0" />
+      <rect x="7" y="16.8" width="4.8" height="1.9" rx="0.95" fill="#7CA0D8" />
+    </g>
+    <!-- Curved blue conversion arrow with dark cutout -->
+    <path d="M9.4 26.2C10.9 22.6 13.7 20.6 16.8 20.5L16.4 18.6L21.3 21.6L16.9 25.1L17.2 23.2C14.5 23.2 12 24.3 9.4 26.2Z" fill="#0D1424" stroke="#0D1424" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M9.4 26.2C10.9 22.6 13.7 20.6 16.8 20.5L16.4 18.6L21.3 21.6L16.9 25.1L17.2 23.2C14.5 23.2 12 24.3 9.4 26.2Z" fill="url(#n2p-arrow)" />
+  </g>
+
+  <text
+    x="432"
+    y="102"
+    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+    font-size="48"
+    font-weight="800"
+    letter-spacing="-1.2"
+    fill="#F8FAFC"
+  >Note<tspan fill="#60A5FA">2</tspan>PDF</text>
+
+  <!-- Subtitle -->
+  <text
+    x="480"
+    y="172"
+    text-anchor="middle"
+    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+    font-size="18.5"
+    font-weight="500"
+    letter-spacing="-0.15"
+    fill="#A3B1C6"
+  >Do caderno manuscrito ao Markdown estruturado e PDF A4.</text>
+
+  <!-- Subtle Tech Stack Pills -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle">
+    <rect x="176" y="206" width="86" height="26" rx="13" fill="#141C2B" stroke="#253247" stroke-width="1" />
+    <text x="219" y="223" fill="#CBD5E1">Next.js 16</text>
+
+    <rect x="272" y="206" width="76" height="26" rx="13" fill="#141C2B" stroke="#253247" stroke-width="1" />
+    <text x="310" y="223" fill="#CBD5E1">React 19</text>
+
+    <rect x="358" y="206" width="90" height="26" rx="13" fill="#141C2B" stroke="#253247" stroke-width="1" />
+    <text x="403" y="223" fill="#CBD5E1">TypeScript</text>
+
+    <rect x="458" y="206" width="92" height="26" rx="13" fill="#141C2B" stroke="#1E3A6E" stroke-width="1" />
+    <text x="504" y="223" fill="#93C5FD">Gemini API</text>
+
+    <rect x="560" y="206" width="74" height="26" rx="13" fill="#141C2B" stroke="#253247" stroke-width="1" />
+    <text x="597" y="223" fill="#CBD5E1">Upstash</text>
+
+    <rect x="644" y="206" width="78" height="26" rx="13" fill="#141C2B" stroke="#253247" stroke-width="1" />
+    <text x="683" y="223" fill="#CBD5E1">Turnstile</text>
+
+    <rect x="732" y="206" width="52" height="26" rx="13" fill="#0F241F" stroke="#14533C" stroke-width="1" />
+    <text x="758" y="223" fill="#6EE7B7">MIT</text>
+  </g>
+</svg>

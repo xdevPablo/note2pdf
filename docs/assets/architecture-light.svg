@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" fill="none" role="img" aria-label="Arquitetura e fluxo de segurança do Note2PDF">
+  <defs>
+    <clipPath id="arch-light-clip">
+      <rect x="1" y="1" width="958" height="298" rx="20" />
+    </clipPath>
+
+    <linearGradient id="arch-light-bg" x1="0" y1="0" x2="960" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#F8FAFF" />
+      <stop offset="100%" stop-color="#F4F7FC" />
+    </linearGradient>
+
+    <radialGradient id="arch-light-glow" cx="480" cy="36" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="arch-light-sheen" x1="140" y1="0" x2="820" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0" />
+      <stop offset="50%" stop-color="#2563EB" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+    </linearGradient>
+
+    <pattern id="arch-light-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94A3B8" stroke-opacity="0.14" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Outer container -->
+  <g clip-path="url(#arch-light-clip)">
+    <rect x="1" y="1" width="958" height="298" fill="url(#arch-light-bg)" />
+    <rect x="1" y="1" width="958" height="298" fill="url(#arch-light-grid)" />
+    <rect x="1" y="1" width="958" height="298" fill="url(#arch-light-glow)" />
+  </g>
+  <rect x="1" y="1" width="958" height="298" rx="20" stroke="#DCE4F0" stroke-width="1" />
+  <line x1="140" y1="1.5" x2="820" y2="1.5" stroke="url(#arch-light-sheen)" stroke-width="1" />
+
+  <!-- Top header row -->
+  <circle cx="30" cy="27" r="3" fill="#2563EB" />
+  <text x="41" y="31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#475569">FLUXO DE REQUISIÇÃO E CAMADAS DE PROTEÇÃO</text>
+  <text x="934" y="31" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#64748B">POST /api/transcribe  ·  POST /api/refine</text>
+
+  <!-- Layer 01: Cliente (Browser) -->
+  <g>
+    <rect x="24" y="48" width="204" height="190" rx="14" fill="#FFFFFF" stroke="#D8E2F0" stroke-width="1" />
+    <rect x="38" y="61" width="98" height="21" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+    <text x="87" y="75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#1D4ED8">01 · CLIENTE</text>
+
+    <text x="38" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Browser</text>
+    <line x1="38" y1="115" x2="214" y2="115" stroke="#E2E8F0" stroke-width="1" />
+
+    <circle cx="43" cy="133" r="2.5" fill="#2563EB" />
+    <text x="52" y="137" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Compressão ≤1600px</text>
+    <text x="52" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B">Canvas local (JPG/PNG/WebP)</text>
+
+    <circle cx="43" cy="173" r="2.5" fill="#2563EB" />
+    <text x="52" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Cloudflare Turnstile</text>
+    <text x="52" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B">Token single-use por ação</text>
+
+    <rect x="38" y="207" width="176" height="20" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+    <text x="126" y="220.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#1D4ED8">multipart/form-data</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <g>
+    <circle cx="230" cy="143" r="2.5" fill="#2563EB" />
+    <line x1="232" y1="143" x2="253" y2="143" stroke="#2563EB" stroke-width="1.75" />
+    <path d="M251 138.5L258 143L251 147.5" stroke="#2563EB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Layer 02: API Edge (Next.js) -->
+  <g>
+    <rect x="260" y="48" width="204" height="190" rx="14" fill="#FFFFFF" stroke="#D8E2F0" stroke-width="1" />
+    <rect x="274" y="61" width="104" height="21" rx="6" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1" />
+    <text x="326" y="75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#0369A1">02 · API EDGE</text>
+
+    <text x="274" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Next.js Routes</text>
+    <line x1="274" y1="115" x2="450" y2="115" stroke="#E2E8F0" stroke-width="1" />
+
+    <circle cx="279" cy="133" r="2.5" fill="#0284C7" />
+    <text x="288" y="137" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Pré-checagem na borda</text>
+    <text x="288" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B">FormData + Magic Bytes</text>
+
+    <circle cx="279" cy="173" r="2.5" fill="#0284C7" />
+    <text x="288" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Streaming Cap (4 MB)</text>
+    <text x="288" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B">Teto rígido contra chunked</text>
+
+    <rect x="274" y="207" width="176" height="20" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+    <text x="362" y="220.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#0369A1">readBoundedMultipart</text>
+  </g>
+
+  <!-- Connector 2 -> 3 (dashed = modo público) -->
+  <g>
+    <circle cx="466" cy="143" r="2.5" fill="#7C3AED" />
+    <line x1="468" y1="143" x2="489" y2="143" stroke="#7C3AED" stroke-width="1.75" stroke-dasharray="3.5 3" />
+    <path d="M487 138.5L494 143L487 147.5" stroke="#7C3AED" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Layer 03: Proteção (Modo Público) -->
+  <g>
+    <rect x="496" y="48" width="204" height="190" rx="14" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1" />
+    <rect x="510" y="61" width="132" height="21" rx="6" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1" />
+    <text x="576" y="75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#6D28D9">03 · MODO PÚBLICO</text>
+
+    <text x="510" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Proteção &amp; Cota</text>
+    <line x1="510" y1="115" x2="686" y2="115" stroke="#EDE9FE" stroke-width="1" />
+
+    <circle cx="515" cy="133" r="2.5" fill="#7C3AED" />
+    <text x="524" y="137" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Cloudflare siteverify</text>
+    <text x="524" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B">Valida token e hostname</text>
+
+    <circle cx="515" cy="173" r="2.5" fill="#7C3AED" />
+    <text x="524" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Upstash Redis REST</text>
+    <text x="524" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B">Lua atômico · IP SHA-256</text>
+
+    <rect x="510" y="207" width="176" height="20" rx="6" fill="#FAF8FF" stroke="#E9D5FF" stroke-width="1" />
+    <text x="598" y="220.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#6D28D9">fetch nativo · zero SDK</text>
+  </g>
+
+  <!-- Connector 3 -> 4 -->
+  <g>
+    <circle cx="702" cy="143" r="2.5" fill="#059669" />
+    <line x1="704" y1="143" x2="725" y2="143" stroke="#059669" stroke-width="1.75" />
+    <path d="M723 138.5L730 143L723 147.5" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Layer 04: IA (Server-Side) -->
+  <g>
+    <rect x="732" y="48" width="204" height="190" rx="14" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="1" />
+    <rect x="746" y="61" width="136" height="21" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1" />
+    <text x="814" y="75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#15803D">04 · IA SERVER-SIDE</text>
+
+    <text x="746" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Google Gemini API</text>
+    <line x1="746" y1="115" x2="922" y2="115" stroke="#DCFCE7" stroke-width="1" />
+
+    <circle cx="751" cy="133" r="2.5" fill="#15803D" />
+    <text x="760" y="137" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">JSON estruturado (GFM)</text>
+    <text x="760" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B">Timeout 45s (@google/genai)</text>
+
+    <circle cx="751" cy="173" r="2.5" fill="#15803D" />
+    <text x="760" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">BYOK efêmero em 429</text>
+    <text x="760" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B">x-gemini-api-key · 30/24h</text>
+
+    <rect x="746" y="207" width="176" height="20" rx="6" fill="#F4FBF7" stroke="#BBF7D0" stroke-width="1" />
+    <text x="834" y="220.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#15803D">GEMINI_API_KEY (servidor)</text>
+  </g>
+
+  <!-- Security footer bar -->
+  <rect x="24" y="252" width="912" height="30" rx="9" fill="#FFFFFF" stroke="#DCE4F0" stroke-width="1" />
+  <text
+    x="480"
+    y="271"
+    text-anchor="middle"
+    font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+    font-size="11"
+    font-weight="600"
+    fill="#475569"
+  >Stateless  ·  Cache-Control: no-store  ·  Fail-closed em produção  ·  CSP + Sanitização Markdown</text>
+</svg>
